@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceFlow — Dashboard</title>
+</head>
+<body style="background-color: #ffffff; margin: 0; padding: 0; min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+
+    <!-- Navigation Area Links -->
+    <nav style="display: flex; justify-content: center; gap: 25px; padding: 20px; background: #ffffff; border-bottom: 1px solid #e2e8f0;">
+        <a href="projects.html" style="color: #64748b; text-decoration: none; font-weight: 500; font-size: 0.95rem;"></a>
+    </nav>
+
+    <main style="max-width: 900px; margin: 0 auto; padding: 40px 20px;">
+        
+        <!-- App Title Header Section -->
+        <div style="margin-bottom: 40px; text-align: center;">
+            <span style="color: #16a34a; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-bottom: 6px;">Mathematical State Ledger</span>
+            <h1 style="font-size: 2.2rem; font-weight: 800; color: #0f172a; margin: 0; letter-spacing: -0.5px;">FinanceFlow Dashboard</h1>
+            <div style="width: 45px; height: 4px; background: linear-gradient(90deg, #0284c7, #0369a1); margin: 12px auto 0 auto; border-radius: 2px;"></div>
+        </div>
+
+        <!-- Metric Balance Summary Cards Grid Row -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 35px;">
+            <!-- Net Balance Card -->
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 25px; text-align: center;">
+                <h3 style="margin: 0; font-size: 0.85rem; text-transform: uppercase; color: #64748b; letter-spacing: 1px;">Net Balance</h3>
+                <p style="margin: 10px 0 0 0; font-size: 2rem; font-weight: 800; color: #0284c7;">$<span id="netBalance">0.00</span></p>
+            </div>
+            <!-- Total Income Card -->
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 25px; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);">
+                <h3 style="margin: 0; font-size: 0.85rem; text-transform: uppercase; color: #64748b; letter-spacing: 1px;">Total Income</h3>
+                <p style="margin: 10px 0 0 0; font-size: 2rem; font-weight: 800; color: #16a34a;">+$<span id="totalIncome">0.00</span></p>
+            </div>
+            <!-- Total Expenses Card -->
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 25px; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);">
+                <h3 style="margin: 0; font-size: 0.85rem; text-transform: uppercase; color: #64748b; letter-spacing: 1px;">Total Expenses</h3>
+                <p style="margin: 10px 0 0 0; font-size: 2rem; font-weight: 800; color: #ef4444;">-$<span id="totalExpenses">0.00</span></p>
+            </div>
+        </div>
+
+        <!-- Form Entry and Ledger Split Layout Grid -->
+        <div style="display: flex; flex-wrap: wrap; gap: 30px;">
+            
+            <!-- Entry Form Left Column Wrapper Block -->
+            <div style="flex: 1; min-width: 300px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 30px;">
+                <h2 style="margin: 0 0 20px 0; font-size: 1.25rem; font-weight: 700;">Add Transaction</h2>
+                
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div>
+                        <label for="descInput" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 6px;">Description</label>
+                        <input type="text" id="descInput" placeholder="e.g., Freelance Project, Groceries..." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#0284c7'" onblur="this.style.borderColor='#cbd5e1'">
+                    </div>
+
+                    <div>
+                        <label for="amountInput" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 6px;">Amount ($)</label>
+                        <input type="number" id="amountInput" placeholder="0.00" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#0284c7'" onblur="this.style.borderColor='#cbd5e1'">
+                    </div>
+
+                    <div>
+                        <label for="typeInput" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 6px;">Type</label>
+                        <select id="typeInput" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #ffffff; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#0284c7'" onblur="this.style.borderColor='#cbd5e1'">
+                            <option value="income">Income (+)</option>
+                            <option value="expense">Expense (-)</option>
+                        </select>
+                    </div>
+
+                    <button id="addTransactionBtn" style="background: linear-gradient(90deg, #0284c7, #0369a1); color: #ffffff; border: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 10px;">Log Transaction</button>
+                </div>
+            </div>
+
+            <!-- Ledger History List Right Column Container Block -->
+            <div style="flex: 1.5; min-width: 320px;">
+                <h2 style="margin: 0 0 20px 0; font-size: 1.25rem; font-weight: 700;">Statement History</h2>
+                
+                <div id="ledgerContainer" style="display: flex; flex-direction: column; gap: 12px;">
+                    <!-- JavaScript will append list rows right inside here! -->
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+        <!-- Finance Dashboard Core JavaScript Logic -->
+    <script>
+        // 1. Grab HTML DOM Elements
+        const netBalance = document.getElementById('netBalance');
+        const totalIncome = document.getElementById('totalIncome');
+        const totalExpenses = document.getElementById('totalExpenses');
+        const descInput = document.getElementById('descInput');
+        const amountInput = document.getElementById('amountInput');
+        const typeInput = document.getElementById('typeInput');
+        const addTransactionBtn = document.getElementById('addTransactionBtn');
+        const ledgerContainer = document.getElementById('ledgerContainer');
+
+        // 2. Initialize array ledger entries from localStorage
+        let transactions = JSON.parse(localStorage.getItem('myPortfolioFinance')) || [];
+
+        // 3. Mathematical State Calculator Engine
+        function calculateBalances() {
+            let incomeGross = 0;
+            let expenseGross = 0;
+
+            // Reduce and add data based on type matrix
+            transactions.forEach(tx => {
+                if (tx.type === 'income') {
+                    incomeGross += tx.amount;
+                } else {
+                    expenseGross += tx.amount;
+                }
+            });
+
+            const currentNetBalance = incomeGross - expenseGross;
+
+            // Push values directly to UI elements
+            totalIncome.innerText = incomeGross.toFixed(2);
+            totalExpenses.innerText = expenseGross.toFixed(2);
+            netBalance.innerText = currentNetBalance.toFixed(2);
+
+            // Conditional styling: Turn balance text red if overdrawn
+            if (currentNetBalance < 0) {
+                netBalance.style.color = '#ef4444';
+            } else {
+                netBalance.style.color = '#0284c7';
+            }
+        }
+
+        // 4. Draw Statement History Rows
+        function renderLedger() {
+            ledgerContainer.innerHTML = '';
+
+            if (transactions.length === 0) {
+                ledgerContainer.innerHTML = `
+                    <p style="text-align: center; color: #94a3b8; font-size: 0.95rem; margin-top: 20px;">
+                        No transaction data records tracked on your statement ledger.
+                    </p>
+                `;
+                return;
+            }
+
+            // Loop and draw list elements
+            transactions.forEach((tx, index) => {
+                const itemRow = document.createElement('div');
+                
+                // Color tags depending on credit/debit parameters
+                const borderSideColor = tx.type === 'income' ? '#16a34a' : '#ef4444';
+                const signText = tx.type === 'income' ? '+' : '-';
+                const amountColor = tx.type === 'income' ? '#16a34a' : '#ef4444';
+
+                itemRow.style.cssText = `
+                    background: #ffffff;
+                    border: 1px solid #e2e8f0;
+                    border-left: 5px solid ${borderSideColor};
+                    border-radius: 10px;
+                    padding: 14px 20px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+                `;
+
+                itemRow.innerHTML = `
+                    <div>
+                        <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700; color: #0f172a;">${tx.description}</h4>
+                        <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500; text-transform: uppercase;">${tx.type}</span>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <span style="font-size: 1.1rem; font-weight: 700; color: ${amountColor};">
+                            ${signText}$${tx.amount.toFixed(2)}
+                        </span>
+                        <button onclick="deleteTransaction(${index})" style="background: transparent; border: none; color: #94a3b8; font-size: 1.1rem; cursor: pointer; padding: 4px; line-height: 1;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='#94a3b8'">
+                            ✕
+                        </button>
+                    </div>
+                `;
+                ledgerContainer.appendChild(itemRow);
+            });
+        }
+
+        // 5. Action: Log brand new entry parameters
+        function addTransaction() {
+            const desc = descInput.value.trim();
+            const amt = parseFloat(amountInput.value);
+            const selectedType = typeInput.value;
+
+            if (desc === '' || isNaN(amt) || amt <= 0) {
+                alert('Please enter a valid description and a positive amount number value!');
+                return;
+            }
+
+            const newTx = {
+                description: desc,
+                amount: amt,
+                type: selectedType
+            };
+
+            transactions.push(newTx);
+            saveDataAndRefreshAll();
+            
+            // Clean values out from active field inputs
+            descInput.value = '';
+            amountInput.value = '';
+        }
+
+        // 6. Action: Splice ledger entries away
+        function deleteTransaction(index) {
+            transactions.splice(index, 1);
+            saveDataAndRefreshAll();
+        }
+
+        // 7. Data Synchronization Helper Module
+        function saveDataAndRefreshAll() {
+            localStorage.setItem('myPortfolioFinance', JSON.stringify(transactions));
+            calculateBalances();
+            renderLedger();
+        }
+
+        // 8. Event Wiring Links
+        addTransactionBtn.addEventListener('click', addTransaction);
+
+        // Run initialization baseline routines
+        calculateBalances();
+        renderLedger();
+    </script>
+
+
+</body>
+</html>
